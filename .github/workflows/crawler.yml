@@ -169,6 +169,16 @@ jobs:
           GITHUB_ACTIONS: true
         run: uv run python -m trendradar
 
+      - name: Upload HTML report
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: trendradar-report-${{ github.run_number }}
+          path: |
+            index.html
+            output/html/
+          retention-days: 14
+
       # --------------------------------------------------------------------------------
       # ☁️ CLOUDFLARE PAGES DEPLOY / 部署到 Cloudflare Pages（可选）
       # --------------------------------------------------------------------------------
